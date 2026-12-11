@@ -42,3 +42,14 @@ playwright-report/
 public/assets/
 tools/sync-report.json
 .zcode/
+
+# 凭据防入仓（IP 脱敏修复追加）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
