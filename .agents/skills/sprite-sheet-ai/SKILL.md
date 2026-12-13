@@ -55,14 +55,7 @@ AI 出图不需要精确像素——**结构对了即可**（横排一行 / 规�
 
 ## 三、后处理管线（一次性脚本，不在仓库内）
 
-后处理脚本是一次性工具，仅保留接口与算法供参考；当前常规资产由 `tools/gen-sketch.mjs` 生成后 `npm run assets:sync` 切帧。脚本接口：
-
-```
-gen_one.py   驱动浏览器生成（新会话→填prompt→发送→轮询→下载按钮→接文件）
-batch.py     清单驱动批量 + 断点续跑（state.json）
-post.mjs     后处理：<raw> <kind> <id> [jsonArgs]
-             kind = enemy|boss|player3|grid|ground
-```
+后处理脚本是一次性工具（脚本本体不在仓库内），仅保留算法供参考；当前常规资产由 `tools/gen-sketch.mjs` 生成后 `npm run assets:sync` 切帧。算法要点：浏览器驱动生成（新会话→填 prompt→发送→轮询→下载按钮→接文件）、清单驱动批量 + 断点续跑（state.json）、后处理接口 `<raw> <kind> <id> [jsonArgs]`（kind = enemy|boss|player3|grid|ground）。
 
 post.mjs 关键算法（复用仓库内 `tools/lib/imageops.mjs`）：
 1. **边缘泛洪去底**：只清除与图边连通的近白像素，内部纸白填充安全
