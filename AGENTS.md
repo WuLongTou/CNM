@@ -56,7 +56,7 @@
 页面 window.__CNM__ 指令协议（exec/getEvents/sim）见 skill cnm-auto-test。
 
 ## 协作入口
-- 任务分级：低风险（trivial）直接实现；高风险（非 trivial）按全局「方案选择」对比 2–3 种方案。
+- 任务分级：低风险（trivial）直接实现；高风险（非 trivial）按全局「实现原则」对比 2–3 种方案。
 - 游戏数值改动需与 `src/sim/config.ts`、`src/sim/weapons.ts` 数据表对照。
 - 战斗/游戏性核心：方向性近战判定、击退/硬直、多武器齐射、质变词条、
   分幕刷怪（CFG.Acts）均在 `src/sim/game.ts` + `src/sim/weapons.ts` + `src/sim/config.ts`；
