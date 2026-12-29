@@ -10,7 +10,6 @@
 | skill | 何时加载 |
 |---|---|
 | cnm-auto-test | 用 window.__CNM__ 协议做自动化测试/状态探查/跳阶时 |
-| sprite-sheet-ai | 让生图 AI（Gemini 等）产出多帧动画/图标网格等游戏贴图时 |
 
 
 ## 硬约束
@@ -29,7 +28,7 @@
   纸面、填充色块 + 炭棕描边（马克笔手绘感）、血红点缀。调色与布局约定见
   README「美术」章节；玩家/妖物源图为透明 PNG，sync-assets 对其跳过剥底。
   资产来源两条路：程序化生成器 tools/gen-sketch.mjs（玩家/妖物基准造型），
-  或 AI 生图资产（Gemini 等）——后者必须先经 .workwork 后处理（去底/归一化）
+  或外部 AI 生图资产——后者必须先经 `.workwork/` 后处理（去底/归一化）
   达到管线格式再入 assets-src，风格规范与体检标准同上，不得直接手贴外部素材。
 
 ## 构建 & 测试（项目根目录执行）
@@ -44,7 +43,7 @@
 
 重活（依赖安装、资产同步、全量单测、构建、preview 冒烟）一律交给 GitHub Actions，本地只跑秒级检查。
 完整流程见全局 skill `github-ci-flow`：开发分支推送 → `gh pr create` → `gh pr checks --watch`
-全绿 → `gh pr merge --rebase --delete-branch` → 本地 `git pull --ff-only` 并清理 worktree。
+全绿 → `gh pr merge --rebase --delete-branch` → 本地 `git pull --ff-only`。worktree 交由当前 harness 管理。
 
 - 本地（提交前，秒级）：`npx tsc --noEmit`（类型检查，实测约 0.8s）
 - CI 覆盖（`.github/workflows/ci.yml`，job `Unit Tests & Build (node <版本>)`；node 版本矩阵以 workflow 的 `node-version` 为准，现取：`grep -nE 'node-version' .github/workflows/ci.yml`）：`npm ci` → `npm run assets:sync` → `npm test`（vitest）→ `npm run build`（tsc + vite）→ preview 冒烟（起 `vite preview` 断言 HTTP 200 + HTML）→ 上传 `dist/` 产物（仅 node 24 档）；push main 与 PR 均触发
