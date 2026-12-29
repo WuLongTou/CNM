@@ -175,4 +175,5 @@ npm run preview       # 本地预览 dist 产物 @ 127.0.0.1:4173
 - 地面构图：8 个簇心的草石 marks + 一条铅笔小径，禁止均匀散点与污渍斑
   （简洁 ≠ 简陋：元素少而有序）。
 
-AI 生图补充资产的排版规格、后处理与 QC 流程见 `.agents/skills/sprite-sheet-ai/SKILL.md`。
+补充资产的排版规格见上文「美术」与 `tools/lib/post.mjs`；现有生图提示词示例见
+`docs/art-prompts-batch2.md`。
